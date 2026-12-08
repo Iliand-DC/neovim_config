@@ -35,8 +35,8 @@ map("n", "<leader>/", ":FzfLua grep<CR>", { desc = "Grep", silent = true })
 -- API
 local api = vim.api
 api.nvim_create_autocmd("FileType", {
-  pattern = { "python", "c", "cpp", "jinja", "xml", "bash", "systemverilog" },
-  callback = function() vim.treesitter.start() end,
+    pattern = { "python", "c", "cpp", "jinja", "xml", "bash", "systemverilog" },
+    callback = function() vim.treesitter.start() end,
 })
 
 
@@ -88,25 +88,25 @@ require("nvim-autopairs").setup({ map_cr = false })
 -- CMP
 local cmp = require "cmp"
 cmp.setup({
-  completion = {
-    keyword_length = 1,
-    keyword_pattern = "*",
-  },
-  mapping = {
-    ["<Enter>"] = cmp.mapping.confirm({ select = true }),
-    ["<Esc>"] = cmp.mapping.close(),
-    ["<Tab>"] = cmp.mapping.select_next_item(),
-    ["<S-Tab>"] = cmp.mapping.select_prev_item(),
-    ["<Tab>"] = cmp.mapping.select_next_item(cmp_select),
-    ["<S-Tab>"] = cmp.mapping.select_prev_item(cmp_select),
-  },
-  sources = {
-    { name = "nvim_lsp" },
-  },
-  window = {
-    completion = cmp.config.window.bordered(),
-    documentation = cmp.config.window.bordered(),
-  },
+    completion = {
+        keyword_length = 1,
+        keyword_pattern = "*",
+    },
+    mapping = {
+        ["<Enter>"] = cmp.mapping.confirm({ select = true }),
+        ["<Esc>"] = cmp.mapping.close(),
+        ["<Tab>"] = cmp.mapping.select_next_item(),
+        ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+        ["<Tab>"] = cmp.mapping.select_next_item(cmp_select),
+        ["<S-Tab>"] = cmp.mapping.select_prev_item(cmp_select),
+    },
+    sources = {
+        { name = "nvim_lsp" },
+    },
+    window = {
+        completion = cmp.config.window.bordered(),
+        documentation = cmp.config.window.bordered(),
+    },
 })
 
 
@@ -116,8 +116,8 @@ require("cyrillic").setup()
 
 -- FLASH
 require("flash").setup({
-  remote_op = {
-    restore = true,
-    motion = true,
-  },
+    remote_op = {
+        restore = true,
+        motion = true,
+    },
 })
